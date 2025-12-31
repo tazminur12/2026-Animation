@@ -55,3 +55,48 @@ setTimeout(() => {
     setTimeout(createFirework, i * 100);
   }
 }, 6000);
+
+// --- Background music controls ---
+(() => {
+  const audio = document.getElementById('bg-music');
+  const btn = document.getElementById('music-toggle');
+  if (!audio || !btn) return;
+
+  function updateButton() {
+    if (audio.paused) {
+      btn.textContent = '🔊 Play';
+      btn.setAttribute('aria-pressed', 'false');
+    } else {
+      btn.textContent = '⏸️ Pause';
+      btn.setAttribute('aria-pressed', 'true');
+    }
+  }
+
+  // Toggle playback when the button is clicked
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (audio.paused) {
+      // Try to play; browsers may block autoplay until user interacts, but this click counts as interaction.
+      audio.play().catch(() => {
+        // ignore playback errors
+      });
+    } else {
+      audio.pause();
+    }
+    updateButton();
+  });
+
+  // Keep the button state in sync if playback is changed programmatically
+  audio.addEventListener('play', updateButton);
+  audio.addEventListener('pause', updateButton);
+
+  // Optional: start playing once the user interacts with the page (one-time)
+  function attemptAutoplayOnInteraction() {
+    document.removeEventListener('click', attemptAutoplayOnInteraction);
+    audio.play().then(() => updateButton()).catch(() => {});
+  }
+  document.addEventListener('click', attemptAutoplayOnInteraction, { once: true });
+
+  // Initialize button text
+  updateButton();
+})();

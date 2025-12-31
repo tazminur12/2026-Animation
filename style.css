@@ -108,3 +108,24 @@ h2 {
   0% { transform: translateY(-100vh) translateX(0); opacity: 0.8; }
   100% { transform: translateY(100vh) translateX(100px); opacity: 0; }
 }
+
+/* Music toggle button */
+#music-toggle {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 14px;
+}
+
+#music-toggle:hover {
+  background: rgba(255,255,255,0.12);
+}
